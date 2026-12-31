@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ec_dev
+      POSTGRES_PASSWORD: ec_dev_local_only
+      POSTGRES_DB: ec_starter_dev
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - ec_phase2_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ec_dev -d ec_starter_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ec_phase2_pgdata:
